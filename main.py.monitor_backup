@@ -1,0 +1,711 @@
+import os
+import sys
+import time
+import random
+import platform
+import shutil
+import subprocess
+import webbrowser
+from datetime import datetime
+
+
+RESET = "\033[0m"
+CYAN = "\033[96m"
+GREEN = "\033[92m"
+PURPLE = "\033[95m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+WHITE = "\033[97m"
+DIM = "\033[2m"
+
+
+BASE_DIR = os.path.expanduser("~/dmaxos")
+WEB_DIR = os.path.join(BASE_DIR, "web")
+WEB_APP = os.path.join(WEB_DIR, "app.py")
+VAULT_APP = os.path.join(BASE_DIR, "vault", "vault.py")
+
+
+def clear():
+    os.system("clear")
+
+
+def pause():
+    input(f"\n{DIM}Press Enter to return to D-MAX...{RESET}")
+
+
+def slow(text, delay=0.015):
+    for char in text:
+        print(char, end="", flush=True)
+        time.sleep(delay)
+    print()
+
+
+def boot():
+    clear()
+
+    logo = f"""
+{PURPLE}
+██████╗       ███╗   ███╗ █████╗ ██╗  ██╗
+██╔══██╗      ████╗ ████║██╔══██╗╚██╗██╔╝
+██║  ██║█████╗██╔████╔██║███████║ ╚███╔╝
+██║  ██║╚════╝██║╚██╔╝██║██╔══██║ ██╔██╗
+██████╔╝      ██║ ╚═╝ ██║██║  ██║██╔╝ ██╗
+╚═════╝       ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝
+{RESET}
+"""
+
+    print(logo)
+    print(f"{CYAN}D-MAX OS v2.0{RESET}")
+    print(f"{DIM}Cyber Terminal Environment{RESET}\n")
+
+    messages = [
+        "Initializing core...",
+        "Loading terminal modules...",
+        "Checking system...",
+        "Loading interface...",
+        "Starting D-MAX OS..."
+    ]
+
+    for msg in messages:
+        print(f"{GREEN}[ OK ]{RESET} {msg}")
+        time.sleep(0.25)
+
+    time.sleep(0.4)
+
+
+def system_info():
+    clear()
+
+    print(f"{CYAN}╔════════ SYSTEM INFO ════════╗{RESET}")
+    print(f" OS       : {platform.system()} {platform.release()}")
+    print(f" Machine  : {platform.machine()}")
+    print(f" Python   : {platform.python_version()}")
+    print(f" Time     : {datetime.now().strftime('%H:%M:%S')}")
+
+    try:
+        free = shutil.disk_usage("/").free // (1024 ** 3)
+        print(f" Storage  : {free} GB free")
+    except Exception:
+        print(" Storage  : Unknown")
+
+    print(f"{CYAN}╚═════════════════════════════╝{RESET}")
+
+    pause()
+
+
+def matrix():
+    clear()
+
+    chars = "01#$%@"
+
+    print(f"{GREEN}D-MAX MATRIX MODE{RESET}\n")
+
+    for _ in range(20):
+        print(
+            "".join(
+                random.choice(chars)
+                for _ in range(65)
+            )
+        )
+        time.sleep(0.08)
+
+    pause()
+
+
+def terminal_sim():
+    clear()
+
+    print(f"{YELLOW}D-MAX TERMINAL SIMULATOR{RESET}")
+    print("Type 'help' for commands.")
+    print("Type 'back' or 'exit' to return.\n")
+
+    while True:
+
+        try:
+            command = input(
+                f"{PURPLE}root@dmax{RESET}:{CYAN}~{RESET}$ "
+            ).strip()
+
+        except KeyboardInterrupt:
+            print()
+            break
+
+        if command.lower() in ("exit", "back"):
+            break
+
+        elif command == "help":
+            print("""
+Available commands:
+
+  help       Show commands
+  scan       Simulate network scan
+  matrix     Matrix effect
+  whoami     Show user
+  sysinfo    System information
+  clear      Clear screen
+  back       Return to D-MAX OS
+""")
+
+        elif command == "whoami":
+            print("D-MAX")
+
+        elif command == "clear":
+            clear()
+
+        elif command == "matrix":
+            matrix()
+
+        elif command == "sysinfo":
+            system_info()
+
+        elif command == "scan":
+            print(f"{YELLOW}Starting simulation...{RESET}")
+
+            for i in range(1, 6):
+                time.sleep(0.4)
+                print(
+                    f"{GREEN}[+] Node-{i} detected{RESET}"
+                )
+
+            print(
+                f"{CYAN}Simulation complete.{RESET}"
+            )
+
+        elif command == "":
+            continue
+
+        else:
+            print(
+                f"{RED}Command not found:{RESET} {command}"
+            )
+
+
+def start_web_desktop():
+
+    clear()
+
+    if not os.path.exists(WEB_APP):
+        print(
+            f"{RED}Web Desktop app.py not found.{RESET}"
+        )
+        pause()
+        return
+
+    print(f"{CYAN}Starting D-MAX Web Desktop...{RESET}")
+    print("URL: http://127.0.0.1:8080")
+    print()
+    print(
+        f"{DIM}Press CTRL+C to return to D-MAX OS.{RESET}"
+    )
+
+    try:
+
+        subprocess.run(
+            [sys.executable, WEB_APP],
+            cwd=WEB_DIR
+        )
+
+    except KeyboardInterrupt:
+        pass
+
+    clear()
+
+
+def start_vault():
+
+    clear()
+
+    if not os.path.exists(VAULT_APP):
+        print(
+            f"{RED}Vault app not found.{RESET}"
+        )
+        pause()
+        return
+
+    print(f"{CYAN}Starting Secure Vault...{RESET}\n")
+    print(
+        f"{DIM}Press CTRL+C to return to D-MAX OS.{RESET}"
+    )
+
+    try:
+
+        subprocess.run(
+            [sys.executable, VAULT_APP],
+            cwd=BASE_DIR
+        )
+
+    except KeyboardInterrupt:
+        pass
+
+    clear()
+
+
+def docker_manager():
+
+    while True:
+
+        clear()
+
+        docker_path = shutil.which("docker")
+        docker_available = docker_path is not None
+
+        print(f"""
+{PURPLE}╔══════════════════════════════════════╗
+║        D-MAX DOCKER MANAGER v2       ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  Status : {GREEN if docker_available else RED}
+║  {"Docker CLI detected" if docker_available else "Docker unavailable"}
+{PURPLE}║                                      ║
+║  {CYAN}[1]{PURPLE}  Container List                   ║
+║  {CYAN}[2]{PURPLE}  Start Container                  ║
+║  {CYAN}[3]{PURPLE}  Stop Container                   ║
+║  {CYAN}[4]{PURPLE}  Remove Container                 ║
+║  {CYAN}[5]{PURPLE}  Images                           ║
+║  {CYAN}[6]{PURPLE}  Docker Status                    ║
+║  {CYAN}[0]{PURPLE}  Back                             ║
+║                                      ║
+╚══════════════════════════════════════╝{RESET}
+""")
+
+        choice = input(
+            f"{GREEN}DOCKER{RESET} {CYAN}>{RESET} "
+        ).strip()
+
+        if choice == "0":
+            break
+
+        if not docker_available:
+
+            print(
+                f"\n{RED}Docker Engine/CLI is unavailable.{RESET}"
+            )
+
+            print(
+                f"{YELLOW}Install/configure Docker in a "
+                f"supported Linux environment first.{RESET}"
+            )
+
+            pause()
+            continue
+
+        try:
+
+            if choice == "1":
+
+                result = subprocess.run(
+                    ["docker", "ps", "-a"],
+                    capture_output=True,
+                    text=True
+                )
+
+                print(result.stdout)
+                print(result.stderr)
+
+                pause()
+
+            elif choice == "2":
+
+                name = input(
+                    "Container name: "
+                ).strip()
+
+                if not name:
+                    continue
+
+                result = subprocess.run(
+                    ["docker", "start", name],
+                    capture_output=True,
+                    text=True
+                )
+
+                print(
+                    result.stdout or result.stderr
+                )
+
+                pause()
+
+            elif choice == "3":
+
+                name = input(
+                    "Container name: "
+                ).strip()
+
+                if not name:
+                    continue
+
+                result = subprocess.run(
+                    ["docker", "stop", name],
+                    capture_output=True,
+                    text=True
+                )
+
+                print(
+                    result.stdout or result.stderr
+                )
+
+                pause()
+
+            elif choice == "4":
+
+                name = input(
+                    "Container name: "
+                ).strip()
+
+                if not name:
+                    continue
+
+                confirm = input(
+                    f"Remove '{name}'? (y/N): "
+                ).lower()
+
+                if confirm != "y":
+                    continue
+
+                result = subprocess.run(
+                    ["docker", "rm", name],
+                    capture_output=True,
+                    text=True
+                )
+
+                print(
+                    result.stdout or result.stderr
+                )
+
+                pause()
+
+            elif choice == "5":
+
+                result = subprocess.run(
+                    ["docker", "images"],
+                    capture_output=True,
+                    text=True
+                )
+
+                print(result.stdout)
+                print(result.stderr)
+
+                pause()
+
+            elif choice == "6":
+
+                result = subprocess.run(
+                    ["docker", "info"],
+                    capture_output=True,
+                    text=True
+                )
+
+                print(
+                    result.stdout or result.stderr
+                )
+
+                pause()
+
+            else:
+
+                print(
+                    f"{RED}Invalid option.{RESET}"
+                )
+
+                time.sleep(0.7)
+
+        except FileNotFoundError:
+
+            print(
+                f"{RED}Docker command not found.{RESET}"
+            )
+
+            pause()
+
+        except Exception as e:
+
+            print(
+                f"{RED}Docker error: {e}{RESET}"
+            )
+
+            pause()
+
+
+def cloud_panel():
+
+    while True:
+
+        clear()
+
+        print(f"""
+{PURPLE}╔══════════════════════════════════════╗
+║          D-MAX CLOUD PANEL           ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  {CYAN}[1]{PURPLE}  System Dashboard                ║
+║  {CYAN}[2]{PURPLE}  Storage Information             ║
+║  {CYAN}[3]{PURPLE}  Network Information             ║
+║  {CYAN}[4]{PURPLE}  Python Environment              ║
+║  {CYAN}[0]{PURPLE}  Back                            ║
+║                                      ║
+╚══════════════════════════════════════╝{RESET}
+""")
+
+        choice = input(
+            f"{GREEN}CLOUD{RESET} {CYAN}>{RESET} "
+        ).strip()
+
+        if choice == "0":
+            break
+
+        elif choice == "1":
+
+            print(f"\n{CYAN}SYSTEM DASHBOARD{RESET}\n")
+
+            try:
+                load = os.getloadavg()[0]
+                print(f"CPU Load     : {load:.2f}")
+            except Exception:
+                print("CPU Load     : unavailable")
+
+            try:
+                usage = shutil.disk_usage("/")
+                total = usage.total / (1024 ** 3)
+                used = usage.used / (1024 ** 3)
+                free = usage.free / (1024 ** 3)
+
+                print(f"Storage      : {used:.1f} GB / {total:.1f} GB")
+                print(f"Free Space   : {free:.1f} GB")
+
+            except Exception:
+                print("Storage      : unavailable")
+
+            print(
+                f"Python       : {platform.python_version()}"
+            )
+
+            print(
+                f"Platform     : {platform.platform()}"
+            )
+
+            print(
+                f"Machine      : {platform.machine()}"
+            )
+
+            print(
+                f"Time         : {datetime.now().strftime('%H:%M:%S')}"
+            )
+
+            pause()
+
+        elif choice == "2":
+
+            print(f"\n{CYAN}STORAGE INFORMATION{RESET}\n")
+
+            try:
+
+                usage = shutil.disk_usage("/")
+
+                total = usage.total / (1024 ** 3)
+                used = usage.used / (1024 ** 3)
+                free = usage.free / (1024 ** 3)
+
+                print(f"Total : {total:.2f} GB")
+                print(f"Used  : {used:.2f} GB")
+                print(f"Free  : {free:.2f} GB")
+
+            except Exception as e:
+
+                print(
+                    f"{RED}Error: {e}{RESET}"
+                )
+
+            pause()
+
+        elif choice == "3":
+
+            clear()
+
+            print(
+                f"{CYAN}NETWORK INFORMATION{RESET}\n"
+            )
+
+            try:
+
+                result = subprocess.run(
+                    ["sh", "-c", "ip addr"],
+                    capture_output=True,
+                    text=True,
+                    timeout=5
+                )
+
+                print(
+                    result.stdout
+                    or "Network information unavailable."
+                )
+
+            except Exception as e:
+
+                print(
+                    f"{RED}Error: {e}{RESET}"
+                )
+
+            pause()
+
+        elif choice == "4":
+
+            print(
+                f"\n{CYAN}PYTHON ENVIRONMENT{RESET}\n"
+            )
+
+            print(
+                f"Python : {platform.python_version()}"
+            )
+
+            print(
+                f"Executable : {sys.executable}"
+            )
+
+            print(
+                f"Platform : {platform.platform()}"
+            )
+
+            pause()
+
+        else:
+
+            print(
+                f"{RED}Invalid option.{RESET}"
+            )
+
+            time.sleep(0.7)
+
+
+def ai_assistant():
+
+    clear()
+
+    print(f"{PURPLE}D-MAX AI ASSISTANT{RESET}\n")
+
+    print(
+        "AI Assistant module is reserved for Phase 2."
+    )
+
+    print(
+        "\nType 'back' from future AI interface "
+        "to return here."
+    )
+
+    pause()
+
+
+def settings():
+
+    while True:
+
+        clear()
+
+        print(f"""
+{PURPLE}╔══════════════════════════════════╗
+║          D-MAX SETTINGS          ║
+╠══════════════════════════════════╣
+║                                  ║
+║  {CYAN}[1]{PURPLE}  System Information          ║
+║  {CYAN}[2]{PURPLE}  Reload D-MAX                ║
+║  {CYAN}[0]{PURPLE}  Back                         ║
+║                                  ║
+╚══════════════════════════════════╝{RESET}
+""")
+
+        choice = input(
+            f"{GREEN}SETTINGS{RESET} {CYAN}>{RESET} "
+        ).strip()
+
+        if choice == "1":
+            system_info()
+
+        elif choice == "2":
+            boot()
+
+        elif choice == "0":
+            break
+
+        else:
+            print(
+                f"{RED}Invalid option.{RESET}"
+            )
+            time.sleep(0.7)
+
+
+def menu():
+
+    while True:
+
+        clear()
+
+        print(f"""
+{PURPLE}╔══════════════════════════════════════╗
+║          D - M A X   O S             ║
+║          CYBER TERMINAL v2.0         ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  {CYAN}[1]{PURPLE}  AI Assistant                    ║
+║  {CYAN}[2]{PURPLE}  Terminal Simulator              ║
+║  {CYAN}[3]{PURPLE}  Web Desktop                     ║
+║  {CYAN}[4]{PURPLE}  Secure Vault                    ║
+║  {CYAN}[5]{PURPLE}  Cloud Panel                     ║
+║  {CYAN}[6]{PURPLE}  Docker Manager                  ║
+║  {CYAN}[7]{PURPLE}  System Monitor                  ║
+║  {CYAN}[8]{PURPLE}  Matrix Mode                     ║
+║  {CYAN}[9]{PURPLE}  Settings                        ║
+║  {CYAN}[0]{PURPLE}  Shutdown                        ║
+║                                      ║
+╚══════════════════════════════════════╝{RESET}
+""")
+
+        choice = input(
+            f"{GREEN}D-MAX{RESET} {CYAN}>{RESET} "
+        ).strip()
+
+        if choice == "1":
+            ai_assistant()
+
+        elif choice == "2":
+            terminal_sim()
+
+        elif choice == "3":
+            start_web_desktop()
+
+        elif choice == "4":
+            start_vault()
+
+        elif choice == "5":
+            cloud_panel()
+
+        elif choice == "6":
+            docker_manager()
+
+        elif choice == "7":
+            system_info()
+
+        elif choice == "8":
+            matrix()
+
+        elif choice == "9":
+            settings()
+
+        elif choice == "0":
+            clear()
+            slow(
+                "D-MAX OS shutting down...",
+                0.03
+            )
+            time.sleep(0.5)
+            clear()
+            sys.exit(0)
+
+        else:
+            print(
+                f"\n{RED}Invalid option.{RESET}"
+            )
+            time.sleep(0.7)
+
+
+if __name__ == "__main__":
+    boot()
+    menu()
