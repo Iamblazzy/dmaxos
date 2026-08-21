@@ -1,0 +1,7 @@
+Origin: D-MAX
+Label: D-MAX OS
+Suite: stable
+Codename: stable
+Architectures: aarch64
+Components: main
+Description: D-MAX OS Termux Repository

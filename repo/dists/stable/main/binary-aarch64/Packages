@@ -1,0 +1,13 @@
+Package: dmaxos
+Version: 2.0.0
+Architecture: aarch64
+Maintainer: Iamblazzy
+Installed-Size: 114
+Filename: pool/main/d/dmaxos_2.0.0_aarch64.deb
+Size: 10848
+MD5sum: d12e23106a36995de08c03f9a667a6df
+SHA1: d26214bf042dda11c09e22218259b4a8295c37a9
+SHA256: dab5a028cce680aec4d26e103c823d57947137b53d98d3c83d7714c78ea16af3
+Homepage: https://github.com/Iamblazzy/dmaxos
+Description: D-MAX OS - Terminal based mini operating environment
+
